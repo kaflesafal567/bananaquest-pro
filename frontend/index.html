@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BananaQuest Pro | Arcade Console</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+    <a class="brand" href="#">
+        🍌 BANANA<span class="brand-accent">QUEST</span>
+        <small class="brand-tag">PRO ARCADE</small>
+    </a>
+    <div class="topbar-right">
+        <span class="status"><span class="status-dot"></span> LIVE ARENA READY</span>
+        <button id="logoutBtn" class="button button-quiet button-sm" hidden>
+            👤 SIGN OUT
+        </button>
+    </div>
+</header>
+
+<!-- AUTHENTICATION -->
+<section id="authScreen" class="auth-screen">
+
+    <div class="auth-visual">
+        <div class="auth-visual-content">
+            <span class="auth-logo">🍌 BANANAQUEST</span>
+            <span class="auth-number">01</span>
+            <h1>ENTER THE<br><span>ARCADE</span></h1>
+            <p>Challenge your brain. Beat your records. Become the ultimate Banana Master.</p>
+
+            <div class="auth-decoration">
+                <span>🍌</span>
+                <span>🏆</span>
+                <span>⚡</span>
+            </div>
+
+            <div class="auth-visual-footer">
+                BRAIN TRAINING • ARCADE CHALLENGE
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-panel">
+        <button id="closeAuthBtn" class="auth-close" type="button">×</button>
+
+        <div class="auth-heading">
+            <span class="eyebrow">PLAYER ACCESS PORTAL</span>
+            <h2 id="authTitle">Welcome Back!</h2>
+            <p id="authSubtitle">Login to continue your adventure.</p>
+        </div>
+
+        <div class="auth-tabs">
+            <button id="tabLoginBtn" class="auth-tab active" type="button">LOGIN</button>
+            <button id="tabRegisterBtn" class="auth-tab" type="button">SIGN UP</button>
+        </div>
+
+        <form id="authForm" class="auth-form-box">
+            <div class="form-group">
+                <label for="playerName">PLAYER USERNAME</label>
+                <input id="playerName" type="text" minlength="3"
+                    maxlength="16" placeholder="Enter your username"
+                    autocomplete="username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="playerPin">SECURITY PIN</label>
+                <div class="password-field">
+                    <input id="playerPin" type="password"
+                        inputmode="numeric" minlength="4"
+                        maxlength="8" placeholder="Enter your PIN"
+                        autocomplete="current-password" required>
+                    <button id="togglePinBtn" class="password-toggle"
+                        type="button">SHOW</button>
+                </div>
+            </div>
+
+            <div id="confirmPinGroup" class="form-group" hidden>
+                <label for="confirmPin">CONFIRM SECURITY PIN</label>
+                <input id="confirmPin" type="password"
+                    inputmode="numeric" minlength="4"
+                    maxlength="8" placeholder="Re-enter your PIN">
+            </div>
+
+            <p id="authError" class="auth-error" hidden></p>
+
+            <button id="authSubmitBtn"
+                class="button button-primary width-100 auth-submit"
+                type="submit">
+                LOGIN TO ARCADE →
+            </button>
+        </form>
+
+        <p class="auth-switch-text">
+            <span id="authSwitchMessage">New to BananaQuest?</span>
+            <button id="authSwitchBtn" type="button">Create account</button>
+        </p>
+
+        <div class="auth-security-note">
+            🔒 Your player profile is saved in this browser.
+        </div>
+    </div>
+</section>
+
+<!-- MAIN DASHBOARD -->
+<div id="gameDashboard" class="game-dashboard" hidden>
+
+    <!-- SIDEBAR -->
+    <aside class="g-hub-sidebar">
+        <nav>
+            <ul class="g-hub-nav">
+                <li><a href="#arenaView" class="g-hub-nav-item active" data-view="arenaView">🎮 ARCADE ARENA</a></li>
+                <li><a href="#statsView" class="g-hub-nav-item" data-view="statsView">📊 PLAYER STATS</a></li>
+                <li><a href="#matchesView" class="g-hub-nav-item" data-view="matchesView">⚔️ LIVE MATCHES</a></li>
+                <li><a href="#achievementsView" class="g-hub-nav-item" data-view="achievementsView">🏆 ACHIEVEMENTS</a></li>
+                <li><a href="#settingsView" class="g-hub-nav-item" data-view="settingsView">⚙️ SETTINGS</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- ARENA VIEW -->
+    <main id="arenaView" class="gamer-zone panel arcade-frame">
+
+        <div>
+            <div class="arena-header">
+                <div>
+                    <span class="eyebrow">MATH MATRIX CONSOLE</span>
+                    <h2 id="welcomeMessage">READY FOR CHALLENGE?</h2>
+                </div>
+                <span id="gameStatus" class="badge">LOBBY READY</span>
+            </div>
+
+            <div class="timer-panel">
+                <div class="timer-heading">
+                    <span>⏱️ TIME REMAINING</span>
+                    <strong id="timerLabel">60 SECONDS</strong>
+                </div>
+                <div class="timer-track">
+                    <div id="timerBar" class="timer-bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="puzzleArena" class="puzzle-area">
+            <div id="lobbyPlaceholder" class="lobby-placeholder">
+                <span class="lobby-icon">🎮</span>
+                <h3>ARCADE STANDBY MODE</h3>
+                <p>Press Start Challenge below to launch your run!</p>
+                <button id="startGameBtn" class="button button-primary button-lg" type="button">
+                    🚀 START CHALLENGE
+                </button>
+            </div>
+
+            <img id="puzzleImage" alt="Banana Math Puzzle" hidden>
+
+            <div id="matchSummaryModal" class="summary-overlay" hidden>
+                <div class="summary-card">
+                    <span class="summary-icon">🏆</span>
+                    <span class="eyebrow">TIME EXPIRED</span>
+                    <h2>MATCH COMPLETED</h2>
+
+                    <div class="summary-stats-grid">
+                        <div class="summary-stat-box">
+                            <span>FINAL SCORE</span>
+                            <strong id="modalFinalScore">0</strong>
+                        </div>
+                        <div class="summary-stat-box">
+                            <span>SOLVED</span>
+                            <strong id="modalCorrect">0</strong>
+                        </div>
+                        <div class="summary-stat-box">
+                            <span>WRONG</span>
+                            <strong id="modalWrong">0</strong>
+                        </div>
+                        <div class="summary-stat-box">
+                            <span>ACCURACY</span>
+                            <strong id="modalAccuracy">0%</strong>
+                        </div>
+                    </div>
+
+                    <p id="modalRankMsg" class="modal-rank-msg"></p>
+
+                    <button id="playAgainBtn" class="button button-primary button-lg" type="button">
+                        🔄 PLAY AGAIN
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="hintBanner" class="hint-banner" hidden>
+            💡 <strong>ARCADE HINT:</strong>
+            Solve horizontal equations line-by-line first, then work vertically down to isolate the missing banana digit!
+        </div>
+
+        <div>
+            <form id="answerForm" class="answer-form">
+                <div class="answer-row">
+                    <input id="answerInput" type="number"
+                        placeholder="TYPE SOLUTION..." disabled required>
+                    <button id="submitBtn" class="button button-primary button-lg"
+                        type="submit" disabled>SUBMIT ➔</button>
+                </div>
+            </form>
+
+            <p id="feedback" class="feedback">Click "START CHALLENGE" to begin.</p>
+
+            <div class="game-actions">
+                <button id="newPuzzleBtn" class="button button-secondary button-lg" type="button" disabled>🍌 NEXT</button>
+                <button id="hintBtn" class="button button-quiet button-lg" type="button" disabled>💡 HINT</button>
+                <button id="resetBtn" class="button button-quiet button-lg" type="button">↻ RESET</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- RIGHT HUD -->
+    <aside class="hud-column">
+        <section class="stats-grid">
+            <article class="stat-card panel glow-cyan">
+                <span class="stat-icon">🏆</span>
+                <span class="stat-label">SCORE</span>
+                <strong id="score">0</strong>
+            </article>
+
+            <article class="stat-card panel glow-purple">
+                <span class="stat-icon">⏱️</span>
+                <span class="stat-label">TIME</span>
+                <strong><span id="timer">60</span><small>s</small></strong>
+            </article>
+
+            <article class="stat-card panel glow-blue">
+                <span class="stat-icon">🎯</span>
+                <span class="stat-label">ATTEMPTS</span>
+                <strong id="attempts">0</strong>
+            </article>
+
+            <article class="stat-card panel glow-fire">
+                <span class="stat-icon">🔥</span>
+                <span class="stat-label">STREAK</span>
+                <strong id="streak">0</strong>
+            </article>
+        </section>
+
+        <section class="achievements-panel panel">
+            <div class="achievement-heading">
+                <span class="eyebrow">MILESTONES</span>
+                <strong id="achievementCount">0/4</strong>
+            </div>
+
+            <div class="achievement-grid">
+                <article class="achievement-card locked" id="ach-1">
+                    <span class="achievement-icon">🍌</span>
+                    <div><h4>First Banana</h4><p>Get 1 correct answer</p></div>
+                </article>
+
+                <article class="achievement-card locked" id="ach-2">
+                    <span class="achievement-icon">🔥</span>
+                    <div><h4>Streak Master</h4><p>Get 3 in a row</p></div>
+                </article>
+
+                <article class="achievement-card locked" id="ach-3">
+                    <span class="achievement-icon">🏆</span>
+                    <div><h4>High Scorer</h4><p>Reach 50 points</p></div>
+                </article>
+
+                <article class="achievement-card locked" id="ach-4">
+                    <span class="achievement-icon">🧠</span>
+                    <div><h4>Brain Master</h4><p>Get 10 correct answers</p></div>
+                </article>
+            </div>
+        </section>
+    </aside>
+
+    <!-- PLAYER STATISTICS -->
+    <section id="statsView" class="dashboard-view" hidden>
+        <div class="view-heading">
+            <span class="eyebrow">PERFORMANCE ANALYTICS</span>
+            <h2>PLAYER STATISTICS</h2>
+            <p>Track your progress and improve your puzzle-solving performance.</p>
+        </div>
+
+        <div class="feature-stats-grid">
+            <article class="panel feature-stat"><span>🎮 TOTAL MATCHES</span><strong id="totalMatches">0</strong></article>
+            <article class="panel feature-stat"><span>✅ CORRECT ANSWERS</span><strong id="totalCorrect">0</strong></article>
+            <article class="panel feature-stat"><span>🎯 ACCURACY</span><strong id="overallAccuracy">0%</strong></article>
+            <article class="panel feature-stat"><span>🏆 BEST SCORE</span><strong id="bestScoreDisplay">0</strong></article>
+            <article class="panel feature-stat"><span>🔥 BEST STREAK</span><strong id="bestStreak">0</strong></article>
+            <article class="panel feature-stat"><span>⭐ TOTAL POINTS</span><strong id="totalPoints">0</strong></article>
+        </div>
+
+        <div class="panel feature-panel">
+            <h3>📈 PLAYER PERFORMANCE</h3>
+            <p id="performanceMessage">Complete your first match to discover your performance.</p>
+        </div>
+    </section>
+
+    <!-- MATCH HISTORY -->
+    <section id="matchesView" class="dashboard-view" hidden>
+        <div class="view-heading">
+            <span class="eyebrow">ARCADE RECORDS</span>
+            <h2>MATCH HISTORY</h2>
+            <p>Review your previous challenges and results.</p>
+        </div>
+
+        <div class="panel feature-panel">
+            <div class="feature-panel-heading">
+                <h3>⚔️ RECENT MATCHES</h3>
+                <span class="badge">PLAYER RECORD</span>
+            </div>
+            <div id="matchHistoryList" class="match-history-list"></div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievementsView" class="dashboard-view" hidden>
+        <div class="view-heading">
+            <span class="eyebrow">REWARDS COLLECTION</span>
+            <h2>ACHIEVEMENTS</h2>
+            <p>Unlock special milestones by improving your gaming skills.</p>
+        </div>
+
+        <div class="panel feature-panel">
+            <div class="feature-panel-heading">
+                <h3>🏆 YOUR TROPHY COLLECTION</h3>
+                <strong id="achievementPageCount">0/4 UNLOCKED</strong>
+            </div>
+
+            <div class="achievement-grid" id="achievementPageGrid">
+                <article class="achievement-card locked" id="page-ach-1">
+                    <span class="achievement-icon">🍌</span>
+                    <div><h4>First Banana</h4><p>Get 1 correct answer</p></div>
+                </article>
+                <article class="achievement-card locked" id="page-ach-2">
+                    <span class="achievement-icon">🔥</span>
+                    <div><h4>Streak Master</h4><p>Get 3 in a row</p></div>
+                </article>
+                <article class="achievement-card locked" id="page-ach-3">
+                    <span class="achievement-icon">🏆</span>
+                    <div><h4>High Scorer</h4><p>Reach 50 points</p></div>
+                </article>
+                <article class="achievement-card locked" id="page-ach-4">
+                    <span class="achievement-icon">🧠</span>
+                    <div><h4>Brain Master</h4><p>Get 10 correct answers</p></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settingsView" class="dashboard-view" hidden>
+        <div class="view-heading">
+            <span class="eyebrow">ARCADE CONFIGURATION</span>
+            <h2>GAME SETTINGS</h2>
+            <p>Customise your BananaQuest experience.</p>
+        </div>
+
+        <div class="panel feature-panel settings-panel">
+            <h3>👤 PLAYER PROFILE</h3>
+
+            <div class="settings-row">
+                <div><strong>Current Player</strong><p>Your active arcade username</p></div>
+                <strong id="settingsUsername">PLAYER</strong>
+            </div>
+
+            <div class="settings-row">
+                <div><strong>Sound Effects</strong><p>Enable or disable game sounds</p></div>
+                <label><input id="soundToggle" type="checkbox" checked> Enabled</label>
+            </div>
+
+            <div class="settings-row">
+                <div><strong>Game Difficulty</strong><p>Choose your challenge level</p></div>
+                <select id="difficultySelect">
+                    <option value="easy">Easy</option>
+                    <option value="normal" selected>Normal</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+
+            <div class="settings-row">
+                <div><strong>Game Duration</strong><p>Choose your challenge time</p></div>
+                <select id="durationSelect">
+                    <option value="30">30 seconds</option>
+                    <option value="60" selected>60 seconds</option>
+                    <option value="90">90 seconds</option>
+                </select>
+            </div>
+
+            <button id="saveSettingsBtn" class="button button-primary" type="button">SAVE SETTINGS</button>
+            <p id="settingsFeedback" class="feedback" aria-live="polite"></p>
+        </div>
+    </section>
+
+</div>
+</body>
+</html>
