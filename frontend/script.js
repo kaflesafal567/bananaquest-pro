@@ -2,10 +2,10 @@
 
 // BananaQuest Pro — Frontend (talks to PHP backend)
 const API = {
-  auth:     "/bananaquest-pro/backend/api/auth.php",
-  game:     "/bananaquest-pro/backend/api/game.php",
-  stats:    "/bananaquest-pro/backend/api/stats.php",
-  settings: "/bananaquest-pro/backend/api/settings.php",
+  auth:     "../backend/api/auth.php",
+  game:     "../backend/api/game.php",
+  stats:    "../backend/api/stats.php",
+  settings: "../backend/api/settings.php",
 };
 
 const $ = (id) => document.getElementById(id);

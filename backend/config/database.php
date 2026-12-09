@@ -16,7 +16,7 @@ final class Database
             return self::$instance;
         }
 
-        $host = getenv('DB_HOST') ?: '127.0.0.1';
+        $host = getenv('DB_HOST') ?: 'localhost';
         $name = getenv('DB_NAME') ?: 'bananaquest_pro';
         $user = getenv('DB_USER') ?: 'root';
         $pass = getenv('DB_PASS') ?: '';
